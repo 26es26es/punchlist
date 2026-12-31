@@ -1,0 +1,5 @@
+{
+  "name": "punchlist",
+  "owner": { "name": "Punchlist contributors" },
+  "plugins": [{ "name": "punchlist", "source": "./" }]
+}
