@@ -1,7 +1,7 @@
 {
   "name": "punchlist",
-  "version": "0.1.0",
-  "description": "Turns the problems you describe into a live checklist. Claude ticks things off with proof; mention one again and it unticks itself.",
+  "version": "0.2.0",
+  "description": "Turns the problems you mention into a list by itself. Claude has to show how it checked a fix, and an item reopens when you mention it again.",
   "types": "./types/index.d.ts",
   "author": {
     "name": "Punchlist contributors"

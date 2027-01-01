@@ -6,18 +6,15 @@ export type Item = {
   title: string
   words: string[]
   isDone: boolean
-  reopened: number
-  refused: number
   tries: Try[]
-  sessions: string[]
+  refusals: string[]
+  wait?: string
 }
 
 export type List = { next: number; items: Item[] }
 
-export type View = { items: Item[]; session: string; isAll: boolean }
-
 declare module 'claude-code' {
   interface PluginState {
-    punchlist: { view: Shaped<View> }
+    punchlist: { view: Shaped<Item[]> }
   }
 }
