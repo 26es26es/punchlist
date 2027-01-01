@@ -1,6 +1,6 @@
 export type Try = { change: string; check: string; isWeak: boolean }
 
-export type Item = {
+export type ItemData = {
   id: number
   topic: string
   title: string
@@ -11,10 +11,10 @@ export type Item = {
   wait?: string
 }
 
-export type List = { next: number; items: Item[] }
+export type ListData = { next: number; items: ItemData[] }
 
 declare module 'claude-code' {
   interface PluginState {
-    punchlist: { view: Shaped<Item[]> }
+    punchlist: { view: Shaped<ListData> }
   }
 }

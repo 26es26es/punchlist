@@ -1,6 +1,6 @@
 {
   "name": "punchlist",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Turns the problems you mention into a list by itself. Claude has to show how it checked a fix, and an item reopens when you mention it again.",
   "types": "./types/index.d.ts",
   "author": {

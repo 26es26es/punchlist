@@ -82,11 +82,16 @@ claude plugin uninstall punchlist@punchlist
 
 ## Change it
 
-The whole thing is a few small files:
+Each file does one thing:
 
-- `hooks/ask.ts`: the two prompts, for sorting and for judging a check. Start here if it sorts things differently than you'd like.
-- `hooks/list.ts`: the list itself, plain functions
-- `hooks/register.tsx`: the hooks, tools, command and panel
+- `hooks/prompts.ts`: everything the models are told. Start here if it sorts things differently than you'd like.
+- `hooks/item.ts`: `Item`, one complaint and its history
+- `hooks/list.ts`: `Punchlist`, the whole list, in sections
+- `hooks/helper.ts`: `Helper`, asks the small model to sort and to judge
+- `hooks/chat.ts`: `Chat`, listens to one chat, saves the list and ticks items off
+- `hooks/panel.tsx`: draws the panel
+- `hooks/engine.ts`: the only place where the classes reach Claude Code
+- `hooks/register.tsx`: the start, it connects everything to Claude Code's events
 
 ```
 claude plugin validate .

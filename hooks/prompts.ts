@@ -1,8 +1,5 @@
-import type { Item } from '../types'
-import { describe } from './list'
-
-export const shape = (properties: Record<string, unknown>) => ({ type: 'object', additionalProperties: false, required: Object.keys(properties), properties })
-const text = { type: 'string' }
+import type { Item } from './item'
+import type { Touched } from './list'
 
 export const SORT = `You keep a list of the problems and wishes a person has with something they are building with an AI agent. You get the list, the agent's last answer and the person's new message. Give one step for each separate thing in the message.
 
@@ -17,11 +14,6 @@ Each step:
 - "title": for "new", what is true once it is solved, at most 12 words, with names spelled as in the list. For "same", empty, unless the person corrects what the item is about: then the corrected title. Otherwise empty.
 - "topic": for "new", the part of the project, from the list if one fits. Otherwise empty.`
 
-export const SORT_SCHEMA = shape({ steps: { type: 'array', items: shape({ quote: text, nearest: { type: 'integer' }, kind: { type: 'string', enum: ['same', 'drop', 'new', 'none'] }, title: text, topic: text }) } })
-
-export const sortPrompt = (items: readonly Item[], answer: string, message: string) =>
-  `<list>\n${items.map(i => `#${i.id} ${i.isDone ? 'DONE' : 'OPEN'} [${i.topic}] ${i.title} | said: ${i.words.at(-1)?.slice(0, 160)}`).join('\n') || '(empty)'}\n</list>\n\n<agents_last_answer>\n${answer.slice(-1500)}\n</agents_last_answer>\n\n<message>\n${message.slice(0, 12000)}\n</message>`
-
 export const JUDGE = `An AI agent wants to tick off something a person reported. The person will trust the tick, so you look for them. You get the report, what the agent says, and a log of the last tools it really used, with shortened results.
 
 "holds" is true when the agent looked at the result itself in a way that fits the report: it ran, opened, measured, searched or pictured it. One good look at everything the person named is enough. Do not ask for more proof, other devices or another method, and do not doubt a check because the log is short on detail.
@@ -34,7 +26,12 @@ You may have refused before. If the agent did what you asked, or says why that c
 
 "missing": if false, the one thing still to check, in a short sentence. If true, empty.`
 
-export const JUDGE_SCHEMA = shape({ missing: text, holds: { type: 'boolean' } })
+export const sortedNote = (touched: readonly Touched[]) => `The user's message was sorted onto their punchlist.
+${touched.map(t => `${t.what}: ${t.item.forClaude()}`).join('\n')}
 
-export const judgePrompt = (item: Item, change: string, check: string, log: readonly string[]) =>
-  `<report>\n${describe(item)}\n</report>\n\n<log>\n${log.join('\n') || '(nothing)'}\n</log>\n\n<your_earlier_refusals>\n${item.refusals.join('\n') || '(none)'}\n</your_earlier_refusals>\n\nThe agent says it changed: ${change}\nThe agent says it checked: ${check}`
+The user trusts your tick and does not test again. Once you fixed one and looked at the result yourself, call mcp__punchlist__fixed. If it has to wait, call mcp__punchlist__leave. Do not mention the list unless they ask.`
+
+export const unfinishedNote = (items: readonly Item[]) => `Still open on the user's punchlist:
+${items.map(i => i.forClaude()).join('\n')}
+
+Finish each one and call mcp__punchlist__fixed, or mcp__punchlist__leave if it has to wait. Do not repeat what you already told the user.`
